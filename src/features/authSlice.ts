@@ -3,16 +3,19 @@ import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 import { loginApi } from '../lib/auth';
 
 const loadStateFromLocalStorage = (): ExtendedAuthState => {
-    const token = localStorage.getItem('token');
-    const userStr = localStorage.getItem('user');
-    if (token && userStr) {
-        return {
-            user: JSON.parse(userStr),
-            token,
-            isAuthenticated: true,
-            loading: false,
-            error: null,
-        };
+    // check if window is defined to aviod localStorage error
+    if (typeof window !== 'undefined') {
+        const token = localStorage.getItem('token');
+        const userStr = localStorage.getItem('user');
+        if (token && userStr) {
+            return {
+                user: JSON.parse(userStr),
+                token,
+                isAuthenticated: true,
+                loading: false,
+                error: null,
+            };
+        }
     }
     return { user: null, token: null, isAuthenticated: false, loading: false, error: null };
 };

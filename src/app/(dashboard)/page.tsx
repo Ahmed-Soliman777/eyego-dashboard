@@ -11,11 +11,16 @@ import {
     SearchFilter
 } from '@/components/ui/table';
 import { ColumnDef } from '@/utils/types';
+import ChartCard from '@/components/charts/ChartCard';
+import BarChartComponent from '@/components/charts/BarChartComponent';
+import LineChartComponent from '@/components/charts/LineChartComponent';
+import { BarChart3, TrendingUp } from 'lucide-react';
 
 export default function DashboardPage() {
     const dispatch = useAppDispatch();
     const { user } = useAppSelector((state) => state.auth);
     const { data, loading, filters, sort, pagination } = useAppSelector((state) => state.table);
+    const { salesData, revenueData } = useAppSelector((state) => state.chart);
 
     useEffect(() => {
         dispatch(
@@ -71,6 +76,34 @@ export default function DashboardPage() {
                     <h3 className="text-sm font-medium text-gray-500 mb-1">Active Sessions</h3>
                     <p className="text-3xl font-bold text-gray-900">42</p>
                 </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <ChartCard
+                    title="Monthly Sales Performance"
+                    icon={BarChart3}
+                    description="Comparison between actual sales and targets over the last 7 months"
+                >
+                    <BarChartComponent
+                        data={salesData}
+                        dataKey="sales"
+                        secondDataKey="target"
+                        color="#6366f1"
+                        secondColor="#e2e8f0"
+                    />
+                </ChartCard>
+
+                <ChartCard
+                    title="Revenue Trends"
+                    icon={TrendingUp}
+                    description="Weekly revenue growth analysis"
+                >
+                    <LineChartComponent
+                        data={revenueData}
+                        dataKey="revenue"
+                        color="#f43f5e"
+                    />
+                </ChartCard>
             </div>
 
             <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 relative">

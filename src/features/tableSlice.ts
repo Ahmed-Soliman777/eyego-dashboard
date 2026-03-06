@@ -86,7 +86,7 @@ const tableSlice = createSlice({
         },
         setPagination: (
             state,
-            action: PayloadAction<TableState['pagination']>
+            action: PayloadAction<Partial<TableState['pagination']>>
         ) => {
             state.pagination = { ...state.pagination, ...action.payload };
         },

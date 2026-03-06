@@ -1,3 +1,5 @@
+import { LucideIcon } from "lucide-react";
+
 export interface User {
     id: string;
     name: string;
@@ -62,4 +64,44 @@ export interface FetchTableParams {
     search?: string;
     sortBy?: string | null;
     sortDir?: 'asc' | 'desc';
+}
+
+export interface UiState {
+    sidebarOpen: boolean;
+}
+
+export interface ChartDataPoint {
+    name: string;
+    [key: string]: string | number;
+}
+
+export interface ChartState {
+    salesData: ChartDataPoint[];
+    revenueData: ChartDataPoint[];
+    loading: boolean;
+}
+
+export interface LineChartComponentProps {
+    data: ChartDataPoint[];
+    dataKey: string;
+    xAxisKey?: string;
+    secondDataKey?: string;
+    color?: string;
+    secondColor?: string;
+}
+
+export interface BarChartComponentProps {
+    data: ChartDataPoint[];
+    dataKey: string;
+    xAxisKey?: string;
+    secondDataKey?: string;
+    color?: string;
+    secondColor?: string;
+}
+
+export interface ChartCardProps {
+    title: string;
+    icon?: LucideIcon;
+    children: React.ReactNode;
+    description?: string;
 }

@@ -14,13 +14,22 @@ import { ColumnDef } from '@/utils/types';
 import ChartCard from '@/components/charts/ChartCard';
 import BarChartComponent from '@/components/charts/BarChartComponent';
 import LineChartComponent from '@/components/charts/LineChartComponent';
-import { BarChart3, TrendingUp } from 'lucide-react';
+import { BarChart3, TrendingUp, Download, FileSpreadsheet, FileText } from 'lucide-react';
+import { exportToPDF, exportToExcel } from '@/lib/export';
 
 export default function DashboardPage() {
     const dispatch = useAppDispatch();
     const { user } = useAppSelector((state) => state.auth);
     const { data, loading, filters, sort, pagination } = useAppSelector((state) => state.table);
     const { salesData, revenueData } = useAppSelector((state) => state.chart);
+
+    const handleExportPDF = () => {
+        exportToPDF(data, columns, 'users-data');
+    };
+
+    const handleExportExcel = () => {
+        exportToExcel(data, columns, 'users-data');
+    };
 
     useEffect(() => {
         dispatch(
@@ -109,7 +118,28 @@ export default function DashboardPage() {
             <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 relative">
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
                     <h2 className="text-lg font-bold text-gray-900 mb-4 md:mb-0">Users Management</h2>
-                    <SearchFilter />
+
+                    <div className="flex flex-wrap items-center gap-2">
+                        <div className="flex items-center gap-2 mr-2">
+                            <button
+                                onClick={handleExportPDF}
+                                className="inline-flex items-center px-3 py-2 border border-gray-200 shadow-sm text-sm leading-4 font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors"
+                                title="Export to PDF"
+                            >
+                                <FileText className="w-4 h-4 mr-2 text-red-500" />
+                                PDF
+                            </button>
+                            <button
+                                onClick={handleExportExcel}
+                                className="inline-flex items-center px-3 py-2 border border-gray-200 shadow-sm text-sm leading-4 font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors"
+                                title="Export to Excel"
+                            >
+                                <FileSpreadsheet className="w-4 h-4 mr-2 text-green-600" />
+                                Excel
+                            </button>
+                        </div>
+                        <SearchFilter />
+                    </div>
                 </div>
 
                 <Table>

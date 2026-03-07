@@ -1,4 +1,4 @@
-import React from 'react';
+import { ChevronUp, ChevronDown } from 'lucide-react';
 import { useAppDispatch } from '@/hooks/useAppDispatch';
 import { useAppSelector } from '@/hooks/useAppSelector';
 import { setSort } from '@/features/tableSlice';
@@ -8,8 +8,9 @@ export function TableHeader({ columns }: TableHeaderProps) {
     const dispatch = useAppDispatch();
     const { sort } = useAppSelector((state) => state.table);
 
-    const handleSort = (key: string) => {
-        dispatch(setSort(key));
+    // Toggle sorting for a column
+    const handleSort = (columnName: string) => {
+        dispatch(setSort(columnName));
     };
 
     return (
@@ -18,17 +19,29 @@ export function TableHeader({ columns }: TableHeaderProps) {
                 {columns.map((col) => (
                     <th
                         key={col.accessorKey}
-                        scope="col"
-                        className={`px-6 py-4 ${col.sortable ? 'cursor-pointer select-none hover:bg-gray-100 transition-colors' : ''}`}
-                        onClick={() => col.sortable && handleSort(col.accessorKey)}
+                        className={`px-6 py-4 ${col.sortable ? 'cursor-pointer hover:bg-gray-100' : ''}`}
+                        onClick={() => {
+                            if (col.sortable) {
+                                handleSort(col.accessorKey);
+                            }
+                        }}
                     >
-                        <div className="flex items-center space-x-1">
+                        <div className="flex items-center gap-1">
                             <span>{col.header}</span>
+                            {/* Show sort icon if column is sortable */}
                             {col.sortable && (
-                                <span className="flex flex-col text-[10px] leading-none text-gray-400 ml-1">
-                                    <span className={sort.column === col.accessorKey && sort.direction === 'asc' ? 'text-gray-900 font-extrabold' : ''}>▲</span>
-                                    <span className={sort.column === col.accessorKey && sort.direction === 'desc' ? 'text-gray-900 font-extrabold' : ''}>▼</span>
-                                </span>
+                                <div className="flex flex-col">
+                                    <ChevronUp
+                                        className={`h-3 w-3 -mb-1 ${sort.column === col.accessorKey && sort.direction === 'asc'
+                                            ? 'text-indigo-600' : 'text-gray-300'
+                                            }`}
+                                    />
+                                    <ChevronDown
+                                        className={`h-3 w-3 ${sort.column === col.accessorKey && sort.direction === 'desc'
+                                            ? 'text-indigo-600' : 'text-gray-300'
+                                            }`}
+                                    />
+                                </div>
                             )}
                         </div>
                     </th>
